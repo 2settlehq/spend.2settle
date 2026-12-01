@@ -3,6 +3,7 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import ChatBot from "../../core/ChatBot";
 import SendMoney, { type SpendAmountValues } from "./SendMoney";
@@ -301,12 +302,22 @@ export default function Body() {
           </p>
         )}
 
-        <div className="mb-5 mt-4 flex w-full justify-center px-2">
+        <div className="mb-5 mt-4 flex w-full flex-col items-center gap-2 px-2">
           {isClient ? (
             <SendMoney onSubmit={openTransferWithAmount} />
           ) : (
             <div className="h-11 w-full max-w-[21rem] animate-pulse rounded-full bg-white/70" />
           )}
+          <Button
+            asChild
+            size="sm"
+            className="h-9 gap-1.5 rounded-full bg-blue-600 font-semibold text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            <a href="https://www.2settle.io/global-app">
+              Switch to Global App
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </Button>
         </div>
 
         <div className="text-center bg-white font-Poppins  text-black  px-8 py-2 rounded-full shadow-lg mb-6 border-2 border-white">
